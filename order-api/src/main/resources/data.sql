@@ -9,11 +9,11 @@ VALUES ('alice@example.com', NULL, 'EMAIL', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
 
 -- Insert customer with phone only
 INSERT INTO customer_details (customer_email, customer_phone, notification_preference, time_created, time_updated)
-VALUES (NULL, '0212345678', 'PHONE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+VALUES (NULL, '0212345678', 'SMS', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Insert customer with both email and phone
 INSERT INTO customer_details (customer_email, customer_phone, notification_preference, time_created, time_updated)
-VALUES ('bob@example.com', '0279876543', 'PHONE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+VALUES ('bob@example.com', '0279876543', 'SMS', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- Insert another email-only customer
 INSERT INTO customer_details (customer_email, customer_phone, notification_preference, time_created, time_updated)
@@ -21,7 +21,7 @@ VALUES ('charlie@example.com', NULL, 'EMAIL', CURRENT_TIMESTAMP, CURRENT_TIMESTA
 
 -- Insert another phone-only customer
 INSERT INTO customer_details (customer_email, customer_phone, notification_preference, time_created, time_updated)
-VALUES (NULL, '0298765432', 'PHONE', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
+VALUES (NULL, '0298765432', 'SMS', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP);
 
 -- =========================================================
 -- Dummy inserts into ORDER_ITEM (Catalog)

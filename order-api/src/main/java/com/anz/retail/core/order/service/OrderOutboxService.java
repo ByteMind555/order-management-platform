@@ -57,6 +57,7 @@ public class OrderOutboxService {
 
         OrderNotificationPayload payload = new OrderNotificationPayload();
         payload.setCustomerId(order.getCustomer().getCustomerId());
+        payload.setOrderId(order.getOrderId());
         payload.setCustomerEmail(order.getCustomer().getCustomerEmail());
         payload.setCustomerPhone(order.getCustomer().getCustomerPhone());
         payload.setNotificationPreference(order.getCustomer().getNotificationPreference());

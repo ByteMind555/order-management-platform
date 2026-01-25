@@ -11,7 +11,7 @@ public class CustomerOrderPublisher {
 
     private final AtomicInteger counter = new AtomicInteger();
 
-    private static final String TOPIC = "test-topic";
+    private static final String TOPIC = "order-notification-topic";
 
     private final KafkaTemplate<String, String> kafkaTemplate;
 

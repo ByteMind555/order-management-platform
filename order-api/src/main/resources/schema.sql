@@ -11,7 +11,7 @@ CREATE TABLE customer_details (
     CONSTRAINT chk_customer_contact
         CHECK (customer_email IS NOT NULL OR customer_phone IS NOT NULL),
     CONSTRAINT chk_notification_preference
-            CHECK (notification_preference IN ('PHONE', 'EMAIL'))
+            CHECK (notification_preference IN ('SMS', 'EMAIL'))
 );
 
 CREATE UNIQUE INDEX idx_customer_email
