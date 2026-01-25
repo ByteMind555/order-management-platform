@@ -1,0 +1,72 @@
+@startuml
+' Title
+title Order Management Platform DB Schema
+
+' ========================
+' Tables
+' ========================
+
+entity "customer_details" as customer_details {
+    * customer_id : BIGINT <<PK>>
+    --
+    customer_email : VARCHAR(255)
+    customer_phone : VARCHAR(20)
+    notification_preference : VARCHAR(20)
+    time_created : TIMESTAMP
+    time_updated : TIMESTAMP
+}
+
+entity "order_item" as order_item {
+    * item_id : BIGINT <<PK>>
+    --
+    item_description : VARCHAR(255)
+    current_price : NUMERIC(12,2)
+    status : VARCHAR(20)
+    time_created : TIMESTAMP
+    time_updated : TIMESTAMP
+}
+
+entity "customer_order" as customer_order {
+    * order_id : BIGINT <<PK>>
+    --
+    customer_id : BIGINT
+    total_value : NUMERIC(12,2)
+    status : VARCHAR(20)
+    time_created : TIMESTAMP
+    time_updated : TIMESTAMP
+}
+
+entity "customer_order_item" as customer_order_item {
+    * order_item_id : BIGINT <<PK>>
+    --
+    order_id : BIGINT
+    item_id : BIGINT
+    quantity : INTEGER
+    unit_price : NUMERIC(12,2)
+    total_cost : NUMERIC(12,2)
+    time_created : TIMESTAMP
+    time_updated : TIMESTAMP
+}
+
+entity "customer_order_event" as customer_order_event {
+    * event_id : BIGINT <<PK>>
+    --
+    aggregate_type : VARCHAR(50)
+    aggregate_id : BIGINT
+    event_type : VARCHAR(100)
+    payload : CLOB
+    status : VARCHAR(20)
+    retry_count : INTEGER
+    next_retry_at : TIMESTAMP
+    time_created : TIMESTAMP
+    time_updated : TIMESTAMP
+}
+
+' ========================
+' Relationships
+' ========================
+
+customer_order }o--|| customer_details : customer_id
+customer_order_item }o--|| customer_order : order_id
+customer_order_item }o--|| order_item : item_id
+@enduml
