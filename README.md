@@ -1,8 +1,8 @@
+
 # Get/Search Flow Documentation
 
 ## Getting an Order
 To retrieve a specific order by its ID, you can use the following endpoint:
-
 ### GET /api/v1/order/{orderId}
 
 - **Description:** Get an order by its ID.

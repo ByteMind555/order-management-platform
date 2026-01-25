@@ -1,0 +1,44 @@
+@startuml
+title Design - order-management-platform\nCreate and Update Order Flow
+
+left to right direction
+skinparam componentStyle rectangle
+
+actor Actor
+actor User
+
+rectangle "order-api" as OrderApi {
+    component "Order Controller" as OrderController
+    component "orderEvent Scheduler\n(5-sec frequency)" as Scheduler
+}
+
+database "H2 DB" as H2DB
+
+queue "Kafka\norder-notification-topic" as KafkaTopic
+
+rectangle "notification-service" as NotificationService {
+    component "Event Listener" as EventListener
+}
+
+component "Email Notification" as EmailNotification
+component "SMS Notification" as SmsNotification
+
+' ---- Flow ----
+
+Actor --> OrderController : POST /api/v1/orders
+
+OrderController --> H2DB : 1. Persist Order
+OrderApi --> H2DB : 2. Lookup state changes\n(every 5 secs)
+
+Scheduler --> KafkaTopic : 3. Push create/update\nstate change events
+
+KafkaTopic --> EventListener : 4. Listen to events\nfrom topic
+
+EventListener --> NotificationService : Process notification
+
+NotificationService --> EmailNotification : 5. Notify (Email)
+NotificationService --> SmsNotification : 5. Notify (SMS)
+
+EmailNotification --> User
+SmsNotification --> User
+@enduml
