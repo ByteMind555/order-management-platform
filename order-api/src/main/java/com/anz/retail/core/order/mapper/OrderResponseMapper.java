@@ -15,8 +15,8 @@ import java.util.List;
 @Service
 public class OrderResponseMapper {
 
-    private OrderResponseMapper() {
-    }
+//    private OrderResponseMapper() {
+//    }
 
     /**
      * Maps CustomerOrder to OrderResponse
