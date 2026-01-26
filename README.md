@@ -19,15 +19,15 @@ The **e-Kart Order Management Platform** is a comprehensive solution designed to
 
 ## Technology Stack
 
-| Component | Technology                                                        |
-|-----------|-------------------------------------------------------------------|
-| API Framework | Spring Boot / REST API                                            |
+| Component | Technology                                                             |
+|-----------|------------------------------------------------------------------------|
+| API Framework | Spring Boot / REST API                                                 |
  | Security| Spring security - Auth - <br/>Bearer token 'order-management-platform' | 
-| Database | H2 Database                                                       |
-| Message Queue | Apache Kafka                                                      |
-| Polling Mechanism | Task Scheduler                                                    |
-| Notification Service | Microservice Architecture                                         |
-| Async Processing | Spring Async / Scheduler                                          |
+| Database | H2 Database                                                            |
+| Message Queue | Apache Kafka  <br/> Start Kafka <br/> ./bin/kafka-server-start.sh config/server.properties                                 |
+| Polling Mechanism | Task Scheduler                                                         |
+| Notification Service | Microservice Architecture                                              |
+| Async Processing | Spring Async / Scheduler                                               |
 
 ---
 
@@ -95,6 +95,96 @@ http://localhost:8080/h2-console/
 - `size`: The number of orders to return per page.
 
 ---
+
+
+## Technical Details:
+### GET Order by ID
+```
+GET /api/v1/order/{orderId}
+```
+
+- **Description:** Retrieve a specific order by its ID
+- **Parameters:**
+    - `orderId` (path): The ID of the order to retrieve
+
+**Response:**
+```json
+{
+  "orderId": "string",
+  "customerId": "string",
+  "items": [
+    {
+      "productId": "string",
+      "quantity": "integer",
+      "price": "number"
+    }
+  ],
+  "totalAmount": "number",
+  "status": "string",
+  "createdAt": "ISO-8601 timestamp"
+}
+```
+
+### Search Orders with Filters & Pagination
+```
+GET /api/v1/order?status={status}&page={page}&size={size}
+```
+
+- **Description:** Search for orders based on status with pagination support
+- **Parameters:**
+    - `status` (query): Filter orders by status (e.g., PENDING, COMPLETED, CANCELLED)
+    - `page` (query): The page number for pagination (default: 0)
+    - `size` (query): Number of orders per page (default: 10)
+
+**Response:**
+```json
+{
+  "content": [
+    {
+      "orderId": "string",
+      "customerId": "string",
+      "status": "string",
+      "totalAmount": "number",
+      "createdAt": "ISO-8601 timestamp"
+    }
+  ],
+  "pageNumber": 0,
+  "pageSize": 10,
+  "totalElements": 100,
+  "totalPages": 10
+}
+```
+
+---
+
+## 📊 Kafka Topics
+
+### order-notification-topic
+
+**Purpose:** Carries order creation and update events
+```
+kafka.topic.order-notification=order-notification-topic
+spring.kafka.consumer.group-id=order-service-group    
+```
+**Message Format:**
+```json sample
+{
+  "customerId": 12345,
+  "customerName": "John Doe",
+  "orderId": 987654321,
+  "customerEmail": "john.doe@example.com",
+  "customerPhone": "+64-21-123-4567",
+  "notificationPreference": "EMAIL",
+  "orderStatus": "CREATED",
+  "itemDescriptionAndQuantity": {
+    "iPhone 15 Pro": 1,
+    "USB-C Charger": 2
+  },
+  "totalValue": 1599.99,
+  "currency": "NZD"
+}
+```
+
 ## Conclusion
 
 This platform aims to provide a seamless experience for managing orders with a strong focus on performance and reliability.
