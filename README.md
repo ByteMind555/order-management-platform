@@ -297,6 +297,10 @@ GET /api/v1/order?status={status}&page={page}&size={size}
   ]
 }
 ```
+---
+
+## Postman collection
+[orderManagementService.json](order-contracts/postman/orderManagementService.json)
 
 ---
 
