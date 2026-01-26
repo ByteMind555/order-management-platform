@@ -1,8 +1,10 @@
-# Order Management Platform
+# 🛒 e-Kart - Order Management Platform
 
-## Overview
+> A modern, event-driven order management system built for scalability and real-time communication
 
-The Order Management Platform is designed to streamline the process of order creation and updates. Utilizing Kafka for messaging and providing multi-channel notifications, the platform ensures a robust and efficient order handling system.
+## 📋 Overview
+
+The **e-Kart Order Management Platform** is a comprehensive solution designed to streamline order creation, tracking, and updates. Built with modern microservices architecture, it leverages Apache Kafka for reliable event streaming and provides seamless multi-channel notifications to keep customers informed on updates.
 
 
 ## 📝 API Summary
@@ -13,6 +15,7 @@ The Order Management Platform is designed to streamline the process of order cre
 | GET    | `/orders/{orderId}` | Retrieve a specific order by its ID. Returns order details or `404` if not found. |
 | PATCH  | `/orders/{orderId}` | Update the status of an existing order. Accepts a JSON payload with new `status`. Returns updated order or errors (`400` for invalid transition, `404` if not found). |
 
+---
 
 ## Technology Stack
 
@@ -27,7 +30,10 @@ The Order Management Platform is designed to streamline the process of order cre
 
 ---
 
-## Architecture and System Design
+## 🏗️ Architecture and System Design
+
+### 📡 API documentation:
+![swagger.png](order-contracts/images/swagger.png)
 
 ### Application:
 ![architecture.png](order-contracts/images/architecture.png)
@@ -41,6 +47,8 @@ The Order Management Platform is designed to streamline the process of order cre
 ### DB:
 ![db.png](order-contracts/images/db.png)
 
+---
+
 ### Step-by-Step Process
 
 | Step | Component | Action                                                    |
@@ -53,6 +61,7 @@ The Order Management Platform is designed to streamline the process of order cre
 | 6 | Notification Service | Process and route notifications                           |
 | 7 | Multi-channel | Send Email and SMS notifications to users                 |
 
+---
 
 ### Order Creation Flow
 
@@ -81,11 +90,7 @@ The Order Management Platform is designed to streamline the process of order cre
 - `page`: The page number for pagination.
 - `size`: The number of orders to return per page.
 
-## Output Verification
-
-
-
-
+---
 ## Conclusion
 
 This platform aims to provide a seamless experience for managing orders with a strong focus on performance and reliability.
