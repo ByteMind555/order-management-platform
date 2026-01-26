@@ -4,6 +4,7 @@ import com.anz.retail.core.order.dao.entity.*;
 import com.anz.retail.core.order.dao.repository.CustomerOrderItemRepository;
 import com.anz.retail.core.order.dao.repository.CustomerOrderRepository;
 import com.anz.retail.core.order.dao.repository.OrderItemRepository;
+import com.anz.retail.core.order.exception.OrderNotFoundException;
 import com.anz.retail.core.order.model.api.OrderItemRequest;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -35,6 +36,7 @@ public class OrderPersistenceService {
         order.setCustomer(customer);
         order.setStatus(OrderStatus.CREATED);
         order.setTotalValue(totalValue);
+        order.setCurrency("NZD");
         order.setTimeCreated(LocalDateTime.now());
         order.setTimeUpdated(LocalDateTime.now());
         return orderRepository.save(order);
@@ -58,6 +60,7 @@ public class OrderPersistenceService {
             item.setTotalCost(
                     catalogItem.getCurrentPrice()
                             .multiply(BigDecimal.valueOf(req.getQuantity())));
+            item.setCurrency("NZD");
             item.setTimeCreated(LocalDateTime.now());
             item.setTimeUpdated(LocalDateTime.now());
 
@@ -69,7 +72,8 @@ public class OrderPersistenceService {
 
     public CustomerOrder getCustomerOrder(Long id) {
         CustomerOrder order = orderRepository.findByOrderId(id).orElseThrow(() ->
-                new IllegalArgumentException("Order not found: " + id));;
+                new OrderNotFoundException("Order not found: " + id));
+        ;
         return order;
     }
 

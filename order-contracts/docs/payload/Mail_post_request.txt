@@ -1,0 +1,39 @@
+#########################          eMail content to: tony.stark@starkindustries.com         #########################
+
+====================================
+        YOUR ORDER UPDATE
+====================================
+Dear Tony Stark,
+
+Customer Id: 100000
+
+Your order has been successfully created.
+Order ID: 300007
+
+Items:
+ - Dell XPS 13 x2
+ - Samsung Galaxy S35 x1
+
+Total: $5,157.00 NZD
+
+We will notify you once your order is shipped. Thank you!
+==============================================
+
+#########################          eMail content end      #########################
+
+
+
+
+{
+  "customerId": 100000,
+  "items": [
+    {
+      "itemId": 200002,
+      "quantity": 1
+    },
+    {
+      "itemId": 200004,
+      "quantity": 2
+    }
+  ]
+}

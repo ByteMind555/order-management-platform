@@ -26,6 +26,9 @@ public class OrderItem {
     @Column(nullable = false)
     private BigDecimal currentPrice;
 
+    @Column(nullable = false)
+    private String currency;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private ItemStatus status;
@@ -46,6 +49,10 @@ public class OrderItem {
 
     public BigDecimal getCurrentPrice() {
         return currentPrice;
+    }
+
+    public String getCurrency() {
+        return currency;
     }
 
     public ItemStatus getStatus() {

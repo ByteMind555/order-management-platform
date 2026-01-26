@@ -1,0 +1,81 @@
+@startuml
+title Order Management Platform - Architecture Overview
+
+' =========================
+' Layout & Styling
+' =========================
+left to right direction
+skinparam componentStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 120
+skinparam ranksep 120
+
+' =========================
+' Actors (Far Left / Far Right)
+' =========================
+actor "Client / Consumer" as Client
+actor "End User" as User
+
+' =========================
+' ORDER API (LEFT BLOCK)
+' =========================
+rectangle "order-api\n(Spring Boot)" as OrderApi {
+
+    component "Order Controller\n(Create / Update / Get / Search)" as OrderController
+
+    component "Order Service\n(Business Logic)" as OrderService
+
+    component "Order Event Scheduler\n(Polls every 5 seconds)" as Scheduler
+}
+
+' =========================
+' DATA & MESSAGING (CENTER BLOCK)
+' =========================
+database "H2 Database\n(Transactional Store)" as H2DB
+
+queue "Kafka Broker\norder-notification-topic" as KafkaTopic
+
+' =========================
+' NOTIFICATION SERVICE (RIGHT BLOCK)
+' =========================
+rectangle "notification-service\n(Spring Boot)" as NotificationService {
+
+    component "Kafka Event Listener" as EventListener
+
+    component "Notification Processor\n(Routing & Templates)" as NotificationProcessor
+}
+
+' =========================
+' EXTERNAL SYSTEMS (FAR RIGHT)
+' =========================
+component "Email Gateway\n(External)" as EmailNotification
+component "SMS Gateway\n(External)" as SmsNotification
+
+' =========================
+' CLIENT → ORDER API
+' =========================
+Client --> OrderController : HTTP\nCreate / Update Order
+Client --> OrderController : HTTP\nGet / Search Order
+
+' =========================
+' ORDER API INTERNAL FLOW
+' =========================
+OrderController --> OrderService : Validate & delegate
+OrderService --> H2DB : Persist / Query Orders
+
+Scheduler --> H2DB : Poll for\nstate changes
+Scheduler --> KafkaTopic : Publish\nOrder Events
+
+' =========================
+' ASYNC NOTIFICATION FLOW
+' =========================
+KafkaTopic --> EventListener : Consume\nOrder Events
+EventListener --> NotificationProcessor : Process\nNotification Logic
+
+NotificationProcessor --> EmailNotification : Send Email
+NotificationProcessor --> SmsNotification : Send SMS
+
+EmailNotification --> User
+SmsNotification --> User
+@enduml

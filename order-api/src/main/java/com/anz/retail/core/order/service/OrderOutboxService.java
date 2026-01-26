@@ -57,6 +57,7 @@ public class OrderOutboxService {
 
         OrderNotificationPayload payload = new OrderNotificationPayload();
         payload.setCustomerId(order.getCustomer().getCustomerId());
+        payload.setCustomerName(order.getCustomer().getCustomerName());
         payload.setOrderId(order.getOrderId());
         payload.setCustomerEmail(order.getCustomer().getCustomerEmail());
         payload.setCustomerPhone(order.getCustomer().getCustomerPhone());
@@ -70,6 +71,7 @@ public class OrderOutboxService {
 
         payload.setItemDescriptionAndQuantity(itemMap);
         payload.setTotalValue(order.getTotalValue());
+        payload.setCurrency(order.getCurrency());
         return payload;
     }
 }

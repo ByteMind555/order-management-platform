@@ -34,6 +34,9 @@ public class CustomerOrder {
     @Column(nullable = false)
     private BigDecimal totalValue;
 
+    @Column(nullable = false)
+    private String currency;
+
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private OrderStatus status;
@@ -67,6 +70,14 @@ public class CustomerOrder {
 
     public BigDecimal getTotalValue() {
         return totalValue;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
     public void setTotalValue(BigDecimal totalValue) {

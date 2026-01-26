@@ -41,6 +41,9 @@ public class CustomerOrderItem {
     private BigDecimal totalCost;
 
     @Column(nullable = false)
+    private String currency;
+
+    @Column(nullable = false)
     private LocalDateTime timeCreated;
 
     @Column(nullable = false)
@@ -92,6 +95,14 @@ public class CustomerOrderItem {
 
     public void setTotalCost(BigDecimal totalCost) {
         this.totalCost = totalCost;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 
     public LocalDateTime getTimeCreated() {

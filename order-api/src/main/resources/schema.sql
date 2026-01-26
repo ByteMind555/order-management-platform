@@ -3,6 +3,7 @@
 -- =========================================================
 CREATE TABLE customer_details (
     customer_id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+    customer_name      VARCHAR(255),
     customer_email     VARCHAR(255),
     customer_phone     VARCHAR(20),
     notification_preference     VARCHAR(20),
@@ -27,6 +28,7 @@ CREATE TABLE order_item (
     item_id          BIGINT AUTO_INCREMENT PRIMARY KEY,
     item_description VARCHAR(255) NOT NULL,
     current_price    NUMERIC(12,2) NOT NULL,
+    currency         VARCHAR(4) NOT NULL,
     status           VARCHAR(20) NOT NULL,
     time_created     TIMESTAMP NOT NULL,
     time_updated     TIMESTAMP NOT NULL,
@@ -44,6 +46,7 @@ CREATE TABLE customer_order (
     order_id       BIGINT AUTO_INCREMENT PRIMARY KEY,
     customer_id    BIGINT NOT NULL,
     total_value    NUMERIC(12,2) NOT NULL,
+    currency       VARCHAR(4) NOT NULL,
     status         VARCHAR(20) NOT NULL,
     time_created   TIMESTAMP NOT NULL,
     time_updated   TIMESTAMP NOT NULL,
@@ -73,6 +76,7 @@ CREATE TABLE customer_order_item (
     quantity       INTEGER NOT NULL,
     unit_price     NUMERIC(12,2) NOT NULL,
     total_cost     NUMERIC(12,2) NOT NULL,
+    currency       VARCHAR(20) NOT NULL,
     time_created   TIMESTAMP NOT NULL,
     time_updated   TIMESTAMP NOT NULL,
     CONSTRAINT fk_coi_order
@@ -123,3 +127,19 @@ CREATE INDEX idx_order_event_retry
 
 CREATE INDEX idx_order_event_aggregate
     ON customer_order_event (aggregate_type, aggregate_id);
+
+
+ALTER TABLE customer_details
+    ALTER COLUMN customer_id RESTART WITH 100000;
+
+ALTER TABLE order_item
+    ALTER COLUMN item_id RESTART WITH 200001;
+
+ALTER TABLE customer_order
+    ALTER COLUMN order_id RESTART WITH 300001;
+
+ALTER TABLE customer_order_item
+    ALTER COLUMN order_item_id RESTART WITH 400001;
+
+ALTER TABLE customer_order_event
+    ALTER COLUMN event_id RESTART WITH 500001;

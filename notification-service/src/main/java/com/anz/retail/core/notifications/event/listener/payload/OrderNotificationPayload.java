@@ -6,6 +6,7 @@ import java.util.Map;
 public class OrderNotificationPayload {
 
     private Long customerId;
+    private String customerName;
     private Long orderId;
     private String customerEmail;
     private String customerPhone;
@@ -13,6 +14,7 @@ public class OrderNotificationPayload {
     private OrderStatus orderStatus;
     private Map<String, Integer> itemDescriptionAndQuantity;
     private BigDecimal totalValue;
+    private String currency;
 
     public Long getCustomerId() {
         return customerId;
@@ -20,6 +22,14 @@ public class OrderNotificationPayload {
 
     public void setCustomerId(Long customerId) {
         this.customerId = customerId;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     public Long getOrderId() {
@@ -76,5 +86,13 @@ public class OrderNotificationPayload {
 
     public void setOrderStatus(OrderStatus orderStatus) {
         this.orderStatus = orderStatus;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public void setCurrency(String currency) {
+        this.currency = currency;
     }
 }

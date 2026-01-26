@@ -1,0 +1,23 @@
+#########################          SMS content to: +1 212 555 0678       #########################
+
+Dear Chris Nolan , your Order #300004 is CREATED successfully. Items: MacBook Pro 16" x2, iPhone 18 x1. Total: $7,297.00 NZD. We will notify you once shipped. Thank you!
+
+#########################          SMS content end          #########################
+
+
+Payload:
+========
+
+{
+  "customerId": 100007,
+  "items": [
+    {
+      "itemId": 200001,
+      "quantity": 1
+    },
+    {
+      "itemId": 200003,
+      "quantity": 2
+    }
+  ]
+}

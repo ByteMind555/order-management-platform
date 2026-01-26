@@ -10,6 +10,7 @@ import com.anz.retail.core.order.model.api.OrderListResponse;
 import com.anz.retail.core.order.model.api.OrderResponse;
 import com.anz.retail.core.order.model.api.OrderStatus;
 import com.anz.retail.core.order.state.OrderStatusTransitionValidator;
+import com.anz.retail.core.order.validation.OrderRequestValidator;
 import jakarta.transaction.Transactional;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -28,6 +29,7 @@ public class CustomerOrderService {
     private final OrderOutboxService outboxService;
     private final OrderResponseMapper orderResponseMapper;
     private final OrderStatusTransitionValidator orderStatusTransitionValidator;
+    private final OrderRequestValidator orderRequestValidator;
 
     public CustomerOrderService(
             CustomerRepository customerRepository,
@@ -35,18 +37,20 @@ public class CustomerOrderService {
             OrderPersistenceService persistenceService,
             OrderOutboxService outboxService,
             OrderResponseMapper orderResponseMapper,
-            OrderStatusTransitionValidator orderStatusTransitionValidator) {
+            OrderStatusTransitionValidator orderStatusTransitionValidator,
+            OrderRequestValidator orderRequestValidator) {
         this.customerRepository = customerRepository;
         this.pricingService = pricingService;
         this.persistenceService = persistenceService;
         this.outboxService = outboxService;
         this.orderResponseMapper = orderResponseMapper;
         this.orderStatusTransitionValidator = orderStatusTransitionValidator;
+        this.orderRequestValidator = orderRequestValidator;
     }
 
     @Transactional
     public OrderResponse createOrder(OrderCreateRequest request) {
-
+        orderRequestValidator.validate(request);
         Customer customer = customerRepository.findById(request.getCustomerId())
                 .orElseThrow(() -> new IllegalArgumentException("Customer not found"));
 
@@ -63,7 +67,7 @@ public class CustomerOrderService {
     }
 
     @Transactional
-    public OrderResponse updateOrderStatus(Long orderId, OrderStatus newStatus) {
+    public OrderResponse updateOrderStatus(Long orderId, OrderStatus newStatus)  {
 
         CustomerOrder customerOrder = persistenceService.getCustomerOrder(orderId);
 

@@ -16,10 +16,12 @@ public class EmailChannel implements NotificationChannel {
     public void send(OrderNotificationPayload payload) {
         // Real email logic here
         StringBuilder sb = new StringBuilder();
+        sb.append("\n#########################          eMail content to: "+payload.getCustomerEmail()+"         #########################\n\n");
         sb.append("====================================\n");
         sb.append("        YOUR ORDER UPDATE           \n");
         sb.append("====================================\n");
-        sb.append("Hi Customer #").append(payload.getCustomerId()).append(",\n\n");
+        sb.append("Dear ").append(payload.getCustomerName()).append(",\n\n");
+        sb.append("Customer Id: ").append(payload.getCustomerId()).append("\n\n");
 
         // Status-specific message
         switch (payload.getOrderStatus()) {
@@ -36,15 +38,14 @@ public class EmailChannel implements NotificationChannel {
                 sb.append(" - ").append(desc).append(" x").append(qty).append("\n")
         );
 
-        sb.append("\nTotal: ").append(NotificationChannel.formatCurrency(payload.getTotalValue())).append("\n\n");
+        sb.append("\nTotal: ").append(NotificationChannel.formatCurrency(payload.getTotalValue())).append(" "+payload.getCurrency()).append("\n\n");
 
         if (payload.getOrderStatus() == OrderStatus.CREATED) {
-            sb.append("We will notify you once your order is shipped.\n");
+            sb.append("We will notify you once your order is shipped. Thank you! ");
         }
 
-        sb.append("==============================================\n");
-
-        LOGGER.info("\n#########################          eMail msg          #########################");
+        sb.append("\n==============================================\n");
+        sb.append("\n#########################          eMail content end      #########################");
         LOGGER.info("\n"+ sb.toString());
     }
 

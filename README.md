@@ -30,7 +30,12 @@ The Order Management Platform is designed to streamline the process of order cre
 ## Architecture and System Design
 
 ### Application:
+![architecture.png](order-contracts/images/architecture.png)
+
+### Create and Update:
 ![create_update_flow.png](order-contracts/images/create_update_flow.png)
+
+### Get and Search:
 ![get_search.png](order-contracts/images/get_search.png)
 
 ### DB:
@@ -75,6 +80,11 @@ The Order Management Platform is designed to streamline the process of order cre
 - `status`: The status of the orders to be searched.
 - `page`: The page number for pagination.
 - `size`: The number of orders to return per page.
+
+## Output Verification
+
+
+
 
 ## Conclusion
 

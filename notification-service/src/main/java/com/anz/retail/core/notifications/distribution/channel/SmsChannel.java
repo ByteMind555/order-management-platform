@@ -16,6 +16,8 @@ public class SmsChannel implements NotificationChannel {
     public void send(OrderNotificationPayload payload) {
         // Real SMS logic here
         StringBuilder sb = new StringBuilder();
+        sb.append("\n#########################          SMS content to: "+payload.getCustomerPhone()+"       #########################\n\n");
+        sb.append("Dear ").append(payload.getCustomerName()).append(" , your ");
         sb.append("Order #").append(payload.getOrderId()).append(" is ");
 
         // Status-specific message
@@ -36,14 +38,14 @@ public class SmsChannel implements NotificationChannel {
             sb.setLength(sb.length() - 2); // remove last comma
         }
 
-        sb.append(". Total: ").append(NotificationChannel.formatCurrency(payload.getTotalValue())).append(".");
+        sb.append(". Total: ").append(NotificationChannel.formatCurrency(payload.getTotalValue())).append(" "+payload.getCurrency()).append(".");
 
         if (payload.getOrderStatus() == OrderStatus.CREATED) {
-            sb.append(" We will notify you once shipped.");
+            sb.append(" We will notify you once shipped. Thank you!");
         }
-        LOGGER.info("\n#########################          SMS msg          #########################");
+
+        sb.append("\n\n#########################          SMS content end          #########################\n\n");
         LOGGER.info("\n" +sb.toString());
-        LOGGER.info("===================================\n");
     }
 
     @Override

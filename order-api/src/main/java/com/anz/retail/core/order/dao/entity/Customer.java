@@ -14,6 +14,9 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.AUTO)
     private Long customerId;
 
+    @Column(nullable = false)
+    private String customerName;
+
     @Column(unique = true)
     private String customerEmail;
 
@@ -39,6 +42,14 @@ public class Customer {
 
     public void setCustomerId(Long customerId) {
         this.customerId = customerId;
+    }
+
+    public String getCustomerName() {
+        return customerName;
+    }
+
+    public void setCustomerName(String customerName) {
+        this.customerName = customerName;
     }
 
     public String getCustomerEmail() {
