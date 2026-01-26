@@ -39,13 +39,16 @@ The **e-Kart Order Management Platform** is a comprehensive solution designed to
 ### Application:
 ![architecture.png](order-contracts/images/architecture.png)
 
-### Create and Update:
+---
+
+## Create and Update:
 ![create_update_flow.png](order-contracts/images/create_update_flow.png)
 
-### Get and Search:
+## Get and Search:
 ![get_search.png](order-contracts/images/get_search.png)
 
-### DB:
+---
+## DB:
 ![db.png](order-contracts/images/db.png)
 http://localhost:8080/h2-console/
 ---
@@ -76,13 +79,13 @@ http://localhost:8080/h2-console/
 2. **Messaging**: Similar to order creation, updates are communicated through Kafka.
 3. **Notification**: Multi-channel notifications are sent out to stakeholders to inform them of changes in the order status.
 
-## Get an Order Flow
+### Get an Order Flow
 
 1. **GET Order**: Get an order by its ID.
 2. **Lookup**: The Order is looked-up in the H2 database table `customer_order`.
 3. **Parameters**: `orderId`: The ID of the order you want to retrieve.
 
-## Searching Orders Flow
+### Searching Orders Flow
 
 1. **Search Order**: Search for orders based on their status with pagination. 
 2. **Lookup**: The Order is looked-up in the H2 database table `customer_order`.
