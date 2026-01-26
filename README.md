@@ -98,6 +98,98 @@ http://localhost:8080/h2-console/
 
 
 ## Technical Details:
+
+### Create Order
+```
+http://localhost:8080/api/v1/orders
+```
+- **Description:** Create order by its ID
+- **Request Body:**
+```aiignore
+{
+  "customerId": 100003,
+  "items": [
+    {
+      "itemId": 200002,
+      "quantity": 1
+    },
+    {
+      "itemId": 200004,
+      "quantity": 2
+    }
+  ]
+}
+
+```
+
+- **Response Body:**
+```aiignore
+{
+  "id": 300002,
+  "customerId": 100003,
+  "items": [
+    {
+      "itemId": 200002,
+      "itemDescription": "Samsung Galaxy S35",
+      "quantity": 1,
+      "unitPrice": 1159.00,
+      "totalCost": 1159.00
+    },
+    {
+      "itemId": 200004,
+      "itemDescription": "Dell XPS 13",
+      "quantity": 2,
+      "unitPrice": 1999.00,
+      "totalCost": 3998.00
+    }
+  ],
+  "totalValue": 5157.00,
+  "status": "CREATED",
+  "createdAt": "2026-01-27T00:20:05.708553",
+  "updatedAt": "2026-01-27T00:20:05.708563"
+}
+```
+
+### Update Orderr
+```
+http://localhost:8080/api/v1/orders/300001
+```
+- **Description:** Create order by its ID
+- **Request Body:**
+```aiignore
+{
+  "status": "COMPLETED"
+}
+```
+
+- **Response Body:**
+```aiignore
+{
+  "id": 300001,
+  "customerId": 100000,
+  "items": [
+    {
+      "itemId": 200002,
+      "itemDescription": "Samsung Galaxy S35",
+      "quantity": 1,
+      "unitPrice": 1159.00,
+      "totalCost": 1159.00
+    },
+    {
+      "itemId": 200004,
+      "itemDescription": "Dell XPS 13",
+      "quantity": 2,
+      "unitPrice": 1999.00,
+      "totalCost": 3998.00
+    }
+  ],
+  "totalValue": 5157.00,
+  "status": "COMPLETED",
+  "createdAt": "2026-01-27T00:19:45.666651",
+  "updatedAt": "2026-01-27T00:22:05.372481"
+}
+```
+
 ### GET Order by ID
 ```
 GET /api/v1/order/{orderId}
@@ -110,18 +202,28 @@ GET /api/v1/order/{orderId}
 **Response:**
 ```json
 {
-  "orderId": "string",
-  "customerId": "string",
+  "id": 300002,
+  "customerId": 100003,
   "items": [
     {
-      "productId": "string",
-      "quantity": "integer",
-      "price": "number"
+      "itemId": 200002,
+      "itemDescription": "Samsung Galaxy S35",
+      "quantity": 1,
+      "unitPrice": 1159.00,
+      "totalCost": 1159.00
+    },
+    {
+      "itemId": 200004,
+      "itemDescription": "Dell XPS 13",
+      "quantity": 2,
+      "unitPrice": 1999.00,
+      "totalCost": 3998.00
     }
   ],
-  "totalAmount": "number",
-  "status": "string",
-  "createdAt": "ISO-8601 timestamp"
+  "totalValue": 5157.00,
+  "status": "CREATED",
+  "createdAt": "2026-01-27T00:20:05.708553",
+  "updatedAt": "2026-01-27T00:20:05.708563"
 }
 ```
 
@@ -139,19 +241,60 @@ GET /api/v1/order?status={status}&page={page}&size={size}
 **Response:**
 ```json
 {
-  "content": [
+  "totalElements": 2,
+  "totalPages": 1,
+  "page": 0,
+  "size": 20,
+  "orders": [
     {
-      "orderId": "string",
-      "customerId": "string",
-      "status": "string",
-      "totalAmount": "number",
-      "createdAt": "ISO-8601 timestamp"
+      "id": 300001,
+      "customerId": 100000,
+      "items": [
+        {
+          "itemId": 200002,
+          "itemDescription": "Samsung Galaxy S35",
+          "quantity": 1,
+          "unitPrice": 1159.00,
+          "totalCost": 1159.00
+        },
+        {
+          "itemId": 200004,
+          "itemDescription": "Dell XPS 13",
+          "quantity": 2,
+          "unitPrice": 1999.00,
+          "totalCost": 3998.00
+        }
+      ],
+      "totalValue": 5157.00,
+      "status": "COMPLETED",
+      "createdAt": "2026-01-27T00:19:45.666651",
+      "updatedAt": "2026-01-27T00:22:05.372481"
+    },
+    {
+      "id": 300002,
+      "customerId": 100003,
+      "items": [
+        {
+          "itemId": 200002,
+          "itemDescription": "Samsung Galaxy S35",
+          "quantity": 1,
+          "unitPrice": 1159.00,
+          "totalCost": 1159.00
+        },
+        {
+          "itemId": 200004,
+          "itemDescription": "Dell XPS 13",
+          "quantity": 2,
+          "unitPrice": 1999.00,
+          "totalCost": 3998.00
+        }
+      ],
+      "totalValue": 5157.00,
+      "status": "CANCELLED",
+      "createdAt": "2026-01-27T00:20:05.708553",
+      "updatedAt": "2026-01-27T00:21:50.677547"
     }
-  ],
-  "pageNumber": 0,
-  "pageSize": 10,
-  "totalElements": 100,
-  "totalPages": 10
+  ]
 }
 ```
 
