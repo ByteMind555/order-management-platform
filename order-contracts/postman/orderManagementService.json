@@ -8,9 +8,21 @@
       "name": "Order",
       "request": {
         "method": "POST",
-        "header": [],
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "123444123444123444123444123444123444123444",
+            "disabled": false,
+            "type": "default"
+          }
+        ],
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "order-management-platform",
+            "type": "string"
+          }
         },
         "description": "",
         "url": {
@@ -29,7 +41,7 @@
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"customerId\": 100000,\n  \"items\": [\n    {\n      \"itemId\": 200002,\n      \"quantity\": 1\n    },\n    {\n      \"itemId\": 200004,\n      \"quantity\": 2\n    }\n  ]\n}\n",
+          "raw": "{\n  \"customerId\": 100003,\n  \"items\": [\n    {\n      \"itemId\": 200002,\n      \"quantity\": 1\n    },\n    {\n      \"itemId\": 200004,\n      \"quantity\": 2\n    }\n  ]\n}\n",
           "options": {
             "raw": {
               "language": "json"
@@ -44,11 +56,16 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "order-management-platform",
+            "type": "string"
+          }
         },
         "description": "",
         "url": {
-          "raw": "http://localhost:8080/api/v1/orders/3",
+          "raw": "http://localhost:8080/api/v1/orders/300002",
           "protocol": "http",
           "host": [
             "localhost:8080"
@@ -57,7 +74,7 @@
             "api",
             "v1",
             "orders",
-            "3"
+            "300002"
           ],
           "query": [],
           "variable": []
@@ -79,11 +96,16 @@
         "method": "GET",
         "header": [],
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "order-management-platform",
+            "type": "string"
+          }
         },
         "description": "",
         "url": {
-          "raw": "http://localhost:8080/api/v1/orders?status=CANCELLED",
+          "raw": "http://localhost:8080/api/v1/orders",
           "protocol": "http",
           "host": [
             "localhost:8080"
@@ -93,12 +115,7 @@
             "v1",
             "orders"
           ],
-          "query": [
-            {
-              "key": "status",
-              "value": "CANCELLED"
-            }
-          ],
+          "query": [],
           "variable": []
         },
         "body": {
@@ -118,11 +135,16 @@
         "method": "PATCH",
         "header": [],
         "auth": {
-          "type": "noauth"
+          "type": "bearer",
+          "bearer": {
+            "key": "token",
+            "value": "order-management-platform",
+            "type": "string"
+          }
         },
         "description": "",
         "url": {
-          "raw": "http://localhost:8080/api/v1/orders/9",
+          "raw": "http://localhost:8080/api/v1/orders/300001",
           "protocol": "http",
           "host": [
             "localhost:8080"
@@ -131,14 +153,14 @@
             "api",
             "v1",
             "orders",
-            "9"
+            "300001"
           ],
           "query": [],
           "variable": []
         },
         "body": {
           "mode": "raw",
-          "raw": "{\n  \"status\": \"CANCELLED\"\n}",
+          "raw": "{\n  \"status\": \"COMPLETED\"\n}",
           "options": {
             "raw": {
               "language": "json"

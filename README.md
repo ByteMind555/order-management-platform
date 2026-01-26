@@ -19,14 +19,15 @@ The **e-Kart Order Management Platform** is a comprehensive solution designed to
 
 ## Technology Stack
 
-| Component | Technology |
-|-----------|-----------|
-| API Framework | Spring Boot / REST API |
-| Database | H2 Database |
-| Message Queue | Apache Kafka |
-| Polling Mechanism | Task Scheduler |
-| Notification Service | Microservice Architecture |
-| Async Processing | Spring Async / Scheduler |
+| Component | Technology                                                        |
+|-----------|-------------------------------------------------------------------|
+| API Framework | Spring Boot / REST API                                            |
+ | Security| Spring security - Auth - <br/>Bearer token 'order-management-platform' | 
+| Database | H2 Database                                                       |
+| Message Queue | Apache Kafka                                                      |
+| Polling Mechanism | Task Scheduler                                                    |
+| Notification Service | Microservice Architecture                                         |
+| Async Processing | Spring Async / Scheduler                                          |
 
 ---
 
@@ -46,7 +47,7 @@ The **e-Kart Order Management Platform** is a comprehensive solution designed to
 
 ### DB:
 ![db.png](order-contracts/images/db.png)
-
+http://localhost:8080/h2-console/
 ---
 
 ### Step-by-Step Process
