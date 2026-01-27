@@ -6,6 +6,7 @@
 
 The **e-Kart Order Management Platform** is a comprehensive solution designed to streamline order creation, tracking, and updates. Built with modern microservices architecture, it leverages Apache Kafka for reliable event streaming and provides seamless multi-channel notifications to keep customers informed on updates.
 
+Order Management Platform Page: https://bytemind555.github.io/TestWebPage/
 
 ## 📝 API Summary
 | Method | Endpoint | Description |
@@ -38,6 +39,10 @@ The **e-Kart Order Management Platform** is a comprehensive solution designed to
 
 ### Application:
 ![architecture.png](order-contracts/images/architecture.png)
+
+### Database:
+![h2_console.png](order-contracts/images/h2_console.png)
+![h2_console_table.png](order-contracts/images/h2_console_table.png)
 
 ---
 
@@ -96,8 +101,11 @@ http://localhost:8080/h2-console/
 
 ---
 
-
 ## Technical Details:
+
+### Event failure and retry
+
+![retryFlow.png](order-contracts/images/output/retryFlow.png)
 
 ### Create Order
 ```

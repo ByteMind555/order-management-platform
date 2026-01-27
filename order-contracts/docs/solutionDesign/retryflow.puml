@@ -1,0 +1,40 @@
+@startuml
+title CustomerOrderEventProcessor - Processing & Retry Flow
+
+actor Scheduler
+participant "CustomerOrderEventProcessor" as Processor
+participant "CustomerOrderPublisher" as Publisher
+database "CustomerOrderEventRepository" as Repo
+
+Scheduler -> Processor : process(event, now)
+
+activate Processor
+
+Processor -> Repo : markProcessing()\nstatus=PROCESSING\nnextRetryAt=now+30s\ntimeUpdated=now\nsaveAndFlush
+Repo --> Processor
+
+Processor -> Publisher : publish(event)
+
+alt Publish Success
+    Publisher --> Processor : success
+
+    Processor -> Repo : markSuccess()\nstatus=SENT\nretryCount++\nnextRetryAt=null\ntimeUpdated=now\nsaveAndFlush
+    Repo --> Processor
+
+else Publish Failure (Exception)
+    Publisher --> Processor : throws Exception
+
+    Processor -> Repo : handleFailure()\nretryCount++\ntimeUpdated=now
+
+    alt retryCount >= MAX_RETRY
+        Processor -> Repo : status=FAILED\nnextRetryAt=null\nsaveAndFlush
+    else retryCount < MAX_RETRY
+        Processor -> Repo : status=RETRY\nsaveAndFlush
+    end
+
+    Repo --> Processor
+end
+
+deactivate Processor
+
+@enduml
